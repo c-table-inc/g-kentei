@@ -1,0 +1,38 @@
+---
+import type { QuizSet } from "@/lib/schema";
+import { withBase } from "@/lib/site";
+
+interface Props {
+  set: QuizSet;
+}
+
+const { set } = Astro.props;
+---
+
+<article class="panel-strong p-6">
+  <div class="mb-4 flex flex-wrap items-center gap-2">
+    <span class="eyebrow">公開中</span>
+    <span class="rounded-full border-2 px-3 py-1 text-xs font-bold" style="border-color: var(--accent); color: var(--accent);">
+      {set.questionCount}問
+    </span>
+  </div>
+
+  <h2 class="mb-3 text-2xl font-bold">{set.title}</h2>
+  <p class="prose-copy mb-5">{set.description}</p>
+
+  <dl class="mb-6 grid gap-3 text-sm md:grid-cols-2">
+    <div class="metric-card">
+      <dt class="mb-1 font-bold">想定時間</dt>
+      <dd>{set.estimatedMinutes}分</dd>
+    </div>
+    <div class="metric-card">
+      <dt class="mb-1 font-bold">出典公開日</dt>
+      <dd>{set.sourcePublishedAt}</dd>
+    </div>
+  </dl>
+
+  <div class="flex flex-wrap gap-3">
+    <a class="cta-primary" href={withBase(`/sets/${set.id}`)}>セットを見る</a>
+    <a class="cta-secondary" href={set.sourceUrl} target="_blank" rel="noreferrer">出典記事</a>
+  </div>
+</article>

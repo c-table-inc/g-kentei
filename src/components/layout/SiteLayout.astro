@@ -1,0 +1,89 @@
+---
+import "@/styles/global.css";
+import { siteDescription, siteName, withBase } from "@/lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  pathname?: string;
+}
+
+const {
+  title = siteName,
+  description = siteDescription,
+  pathname = "",
+} = Astro.props;
+
+const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
+const canonicalUrl = new URL(pathname, Astro.site ?? "https://example.com");
+const ogImage = new URL(withBase("og-cover.svg"), Astro.site ?? "https://example.com");
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:image" content={ogImage.toString()} />
+    <meta property="og:site_name" content={siteName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.toString()} />
+    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} />
+    <link rel="canonical" href={canonicalUrl.toString()} />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="mb-6 md:mb-8">
+        <div class="panel px-5 py-4 md:px-6">
+          <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <a class="site-link inline-flex items-center gap-3" href={withBase("/")}>
+              <span
+                class="flex size-11 items-center justify-center rounded-2xl border-[3px] text-lg font-extrabold"
+                style="border-color: var(--line); background: linear-gradient(135deg, #f59e0b, #fcd34d);"
+              >
+                G
+              </span>
+              <div>
+                <p class="font-heading text-lg font-bold md:text-xl">{siteName}</p>
+                <p class="text-sm text-[color:var(--ink-soft)]">1問ずつ進める非公式の学習サイト</p>
+              </div>
+            </a>
+
+            <nav aria-label="主要メニュー" class="flex flex-wrap gap-2 text-sm font-semibold md:text-base">
+              <a class="cta-secondary" href={withBase("/")}>ホーム</a>
+              <a class="cta-secondary" href={withBase("/sets")}>問題セット</a>
+              <a class="cta-secondary" href={withBase("/about")}>利用上の注意</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="mt-12">
+        <div class="panel px-5 py-5 md:px-6">
+          <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div class="prose-copy max-w-3xl">
+              <p class="font-semibold text-[color:var(--ink)]">JDLA非公式・学習補助目的・出典記事あり</p>
+              <p>
+                このサイトは G検定シラバス理解の補助を目的とした非公式教材です。試験実施機関とは関係
+                なく、出典記事を元に再構成した内容を掲載しています。
+              </p>
+            </div>
+            <a class="cta-primary" href={withBase("/about")}>免責と出典を見る</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

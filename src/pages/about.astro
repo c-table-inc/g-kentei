@@ -1,0 +1,55 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import { getQuizSets } from "@/lib/quiz-data";
+
+const sets = getQuizSets();
+---
+
+<SiteLayout
+  pathname="/about"
+  title="利用上の注意"
+  description="G検定模擬テスト公開サイトの免責事項、出典方針、公開ポリシーです。"
+>
+  <section class="panel-strong p-6 md:p-8">
+    <span class="eyebrow">About</span>
+    <h1 class="mt-5 text-4xl font-bold">利用上の注意</h1>
+    <div class="prose-copy mt-6 grid gap-4">
+      <p>
+        このサイトは G検定シラバス理解の補助を目的とした非公式の学習サイトです。JDLA および試験実施機関とは関係ありません。
+      </p>
+      <p>
+        掲載している問題・選択肢・解説は、出典として明示した公開記事をもとに、学習しやすい形式へ再構成したものです。
+        実試験の出題、難易度、網羅性、最新性を保証するものではありません。
+      </p>
+      <p>
+        このサイトの利用によって生じた結果や不利益について、制作者は責任を負いません。受験対策では必ず公式シラバスや公式教材も参照してください。
+      </p>
+    </div>
+  </section>
+
+  <section class="mt-8 card-grid">
+    <article class="panel p-5 md:p-6">
+      <h2 class="text-2xl font-bold">出典ポリシー</h2>
+      <ul class="prose-copy mt-4 grid gap-3">
+        <li class="metric-card">テキスト版の公開記事のみを対象にしています。</li>
+        <li class="metric-card">フォーム版や抽出不能な埋め込み問題は対象外です。</li>
+        <li class="metric-card">問題セットごとに出典記事の URL と公開日を表示します。</li>
+      </ul>
+    </article>
+
+    <article class="panel p-5 md:p-6">
+      <h2 class="text-2xl font-bold">現在の収録セット</h2>
+      <div class="mt-4 grid gap-3">
+        {sets.map((set) => (
+          <div class="metric-card">
+            <p class="font-bold">{set.title}</p>
+            <p class="mt-1 text-sm text-[color:var(--ink-soft)]">{set.sourcePublishedAt}</p>
+            <a class="mt-3 inline-flex text-sm font-bold text-[color:var(--brand-deep)] underline" href={set.sourceUrl} target="_blank" rel="noreferrer">
+              出典記事を開く
+            </a>
+          </div>
+        ))}
+      </div>
+    </article>
+  </section>
+</SiteLayout>

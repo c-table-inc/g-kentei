@@ -1,0 +1,23 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import SetCard from "@/components/SetCard.astro";
+import { getQuizSets } from "@/lib/quiz-data";
+
+const sets = getQuizSets();
+---
+
+<SiteLayout pathname="/sets" title="問題セット一覧">
+  <section class="panel-strong p-6 md:p-8">
+    <span class="eyebrow">Sets</span>
+    <h1 class="mt-5 text-4xl font-bold">問題セット一覧</h1>
+    <p class="prose-copy mt-5 max-w-3xl">
+      公開中のセットは、note のテキスト版記事をもとに作成しています。今後の追加も同じフォーマットで拡張できるように、問題データは静的 JSON として管理しています。
+    </p>
+  </section>
+
+  <section class="mt-8 grid gap-6">
+    {sets.map((set) => (
+      <SetCard set={set} />
+    ))}
+  </section>
+</SiteLayout>

@@ -1,0 +1,52 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import SetCard from "@/components/SetCard.astro";
+import { getQuizSets } from "@/lib/quiz-data";
+import { withBase } from "@/lib/site";
+
+const featuredSet = getQuizSets()[0];
+---
+
+<SiteLayout pathname="/" title="ホーム">
+  <section class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+    <div class="panel-strong p-6 md:p-8">
+      <span class="eyebrow">G検定 / Practice Hub</span>
+      <h1 class="mt-5 text-4xl font-bold leading-tight md:text-6xl">
+        1問ずつ集中して、
+        <span class="block text-[color:var(--brand-deep)]">最後に実力を数値で確認する。</span>
+      </h1>
+      <p class="prose-copy mt-6 max-w-2xl">
+        公開されているテキスト版の演習記事をもとに、解きやすい順送り形式へ再構成した非公式の学習サイトです。
+        回答した直後に正誤と要点を確認できるので、知識の抜けを短時間で洗い出せます。
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="cta-primary" href={withBase(`/quiz/${featuredSet.id}`)}>最初のセットを始める</a>
+        <a class="cta-secondary" href={withBase("/sets")}>セット一覧を見る</a>
+      </div>
+    </div>
+
+    <aside class="grid gap-4">
+      <div class="panel p-5 md:p-6">
+        <h2 class="text-xl font-bold">このサイトでできること</h2>
+        <ul class="mt-4 grid gap-3 text-sm leading-7 text-[color:var(--ink-soft)] md:text-base">
+          <li class="metric-card">100問を固定順で1問ずつ出題</li>
+          <li class="metric-card">回答直後に正誤と簡潔な解説を表示</li>
+          <li class="metric-card">最後に正答数・正答率を一覧化</li>
+        </ul>
+      </div>
+      <div class="panel p-5 md:p-6">
+        <h2 class="text-xl font-bold">公開前提の設計</h2>
+        <ul class="mt-4 grid gap-3 text-sm leading-7 text-[color:var(--ink-soft)] md:text-base">
+          <li class="metric-card">Astro 静的生成 + React の最小 hydration</li>
+          <li class="metric-card">GitHub Pages Project Pages 対応</li>
+          <li class="metric-card">Zod による問題データ検証</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="mt-8">
+    <SetCard set={featuredSet} />
+  </section>
+</SiteLayout>

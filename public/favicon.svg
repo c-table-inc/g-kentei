@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="G検定模擬テスト">
+  <rect width="128" height="128" rx="28" fill="#fff8eb" />
+  <rect x="10" y="10" width="108" height="108" rx="24" fill="#0f766e" stroke="#203339" stroke-width="8" />
+  <path d="M77 40c-4-7-11-11-21-11-16 0-28 13-28 35 0 22 12 35 31 35 8 0 15-2 20-6V69H58V55h36v45c-8 8-20 14-36 14-28 0-47-21-47-50 0-30 20-50 48-50 17 0 30 7 38 19z" fill="#fde68a"/>
+</svg>

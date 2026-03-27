@@ -1,0 +1,28 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import { QuizApp } from "@/components/QuizApp";
+import { getQuizSet, getQuizSets } from "@/lib/quiz-data";
+
+export function getStaticPaths() {
+  return getQuizSets().map((set) => ({
+    params: {
+      setId: set.id,
+    },
+  }));
+}
+
+const { setId } = Astro.params;
+const set = getQuizSet(setId ?? "");
+
+if (!set) {
+  return Astro.redirect("/404");
+}
+---
+
+<SiteLayout
+  pathname={`/quiz/${set.id}`}
+  title={`${set.title} を解く`}
+  description={`${set.title} を1問ずつ解き、即時採点で確認できます。`}
+>
+  <QuizApp client:load set={set} />
+</SiteLayout>

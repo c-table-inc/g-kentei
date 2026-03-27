@@ -1,0 +1,17 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import { withBase } from "@/lib/site";
+---
+
+<SiteLayout pathname="/404" title="404">
+  <section class="panel-strong p-6 text-center md:p-10">
+    <span class="eyebrow">404</span>
+    <h1 class="mt-5 text-4xl font-bold">ページが見つかりません</h1>
+    <p class="prose-copy mx-auto mt-5 max-w-2xl">
+      URL が変わったか、公開前のページを開こうとした可能性があります。問題セット一覧から入り直してください。
+    </p>
+    <div class="mt-8 flex justify-center">
+      <a class="cta-primary" href={withBase("/sets")}>問題セット一覧へ戻る</a>
+    </div>
+  </section>
+</SiteLayout>

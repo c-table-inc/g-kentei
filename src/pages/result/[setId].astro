@@ -1,0 +1,28 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import { ResultSummary } from "@/components/ResultSummary";
+import { getQuizSet, getQuizSets } from "@/lib/quiz-data";
+
+export function getStaticPaths() {
+  return getQuizSets().map((set) => ({
+    params: {
+      setId: set.id,
+    },
+  }));
+}
+
+const { setId } = Astro.params;
+const set = getQuizSet(setId ?? "");
+
+if (!set) {
+  return Astro.redirect("/404");
+}
+---
+
+<SiteLayout
+  pathname={`/result/${set.id}`}
+  title={`${set.title} の結果`}
+  description={`${set.title} の回答結果と正答率を確認できます。`}
+>
+  <ResultSummary client:only="react" set={set} />
+</SiteLayout>

@@ -1,0 +1,63 @@
+---
+import SiteLayout from "@/components/layout/SiteLayout.astro";
+import { getQuizSet, getQuizSets } from "@/lib/quiz-data";
+import { withBase } from "@/lib/site";
+
+export function getStaticPaths() {
+  return getQuizSets().map((set) => ({
+    params: {
+      setId: set.id,
+    },
+  }));
+}
+
+const { setId } = Astro.params;
+const set = getQuizSet(setId ?? "");
+
+if (!set) {
+  return Astro.redirect(withBase("/404"));
+}
+---
+
+<SiteLayout pathname={`/sets/${set.id}`} title={set.title} description={set.description}>
+  <section class="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+    <article class="panel-strong p-6 md:p-8">
+      <span class="eyebrow">Set Detail</span>
+      <h1 class="mt-5 text-4xl font-bold">{set.title}</h1>
+      <p class="prose-copy mt-5">{set.description}</p>
+
+      <dl class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="metric-card">
+          <dt class="font-bold">問題数</dt>
+          <dd class="mt-1 text-2xl font-bold">{set.questionCount}問</dd>
+        </div>
+        <div class="metric-card">
+          <dt class="font-bold">目安時間</dt>
+          <dd class="mt-1 text-2xl font-bold">{set.estimatedMinutes}分</dd>
+        </div>
+        <div class="metric-card">
+          <dt class="font-bold">出典記事</dt>
+          <dd class="mt-1 text-sm leading-7">{set.sourceTitle}</dd>
+        </div>
+        <div class="metric-card">
+          <dt class="font-bold">出典公開日</dt>
+          <dd class="mt-1 text-2xl font-bold">{set.sourcePublishedAt}</dd>
+        </div>
+      </dl>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="cta-primary" href={withBase(`/quiz/${set.id}`)}>このセットを始める</a>
+        <a class="cta-secondary" href={set.sourceUrl} target="_blank" rel="noreferrer">出典記事を開く</a>
+      </div>
+    </article>
+
+    <aside class="panel p-5 md:p-6">
+      <h2 class="text-2xl font-bold">進め方</h2>
+      <ol class="prose-copy mt-4 grid gap-3">
+        <li class="metric-card">1. 各問題は固定順で表示されます。</li>
+        <li class="metric-card">2. 選択肢を1つ選び、「回答する」で採点します。</li>
+        <li class="metric-card">3. 最後に全体スコアと設問別の結果が表示されます。</li>
+      </ol>
+    </aside>
+  </section>
+</SiteLayout>

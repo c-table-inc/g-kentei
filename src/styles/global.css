@@ -1,0 +1,160 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f7f3e8;
+  --bg-accent: #fffaf0;
+  --surface: rgba(255, 251, 242, 0.92);
+  --surface-strong: #fffcf5;
+  --ink: #1b2a2f;
+  --ink-soft: #496065;
+  --line: #203339;
+  --brand: #0f766e;
+  --brand-deep: #0a4f4a;
+  --accent: #d97706;
+  --accent-soft: #fde68a;
+  --correct: #166534;
+  --incorrect: #b91c1c;
+  --shadow-strong: 10px 12px 0 #203339;
+  --shadow-soft: 0 18px 40px rgba(22, 50, 55, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Noto Sans JP", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(217, 119, 6, 0.18), transparent 26%),
+    linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(32, 51, 57, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 51, 57, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent);
+  pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a,
+button,
+label,
+summary {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #14b8a6;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.shell {
+  @apply mx-auto min-h-screen max-w-6xl px-4 pb-16 pt-5 md:px-6 lg:px-8;
+}
+
+.panel {
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.panel-strong {
+  background: var(--surface-strong);
+  border: 3px solid var(--line);
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-strong);
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border-2 px-4 py-1 text-sm font-bold;
+  border-color: var(--brand-deep);
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--brand-deep);
+}
+
+.site-link:hover,
+.site-link:focus-visible {
+  transform: translateY(-1px);
+}
+
+.cta-primary {
+  @apply inline-flex min-h-11 items-center justify-center rounded-2xl px-5 py-3 text-sm font-bold md:text-base;
+  color: white;
+  background: linear-gradient(135deg, var(--brand), #14b8a6);
+  border: 2px solid var(--line);
+  box-shadow: 0 8px 0 rgba(32, 51, 57, 0.18);
+}
+
+.cta-primary:hover,
+.cta-primary:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 0 rgba(32, 51, 57, 0.12);
+}
+
+.cta-secondary {
+  @apply inline-flex min-h-11 items-center justify-center rounded-2xl px-5 py-3 text-sm font-bold md:text-base;
+  color: var(--ink);
+  background: #fff7e8;
+  border: 2px solid var(--line);
+}
+
+.cta-secondary:hover,
+.cta-secondary:focus-visible {
+  transform: translateY(-2px);
+}
+
+.metric-card {
+  @apply rounded-[1.5rem] px-5 py-4;
+  border: 2px solid rgba(32, 51, 57, 0.85);
+  background: rgba(255, 248, 235, 0.9);
+}
+
+.prose-copy {
+  @apply text-[15px] leading-7 md:text-base;
+  color: var(--ink-soft);
+}
+
+.card-grid {
+  @apply grid gap-5 md:grid-cols-2;
+}
